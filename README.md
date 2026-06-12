@@ -1,4 +1,4 @@
-Proyecto base Taller Web I (Maven and Thymeleaf)
+Proyecto Animedojo (Instructivo) - (Maven and Thymeleaf)
 ===============================
 
 ## Preparación del ambiente de desarrollo
