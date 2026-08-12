@@ -18,9 +18,7 @@
 
 <body>
 
-  <nav class="navbar navbar-expand-md navbar-dark bg-dark fixed-top">
-    <a class="navbar-brand" href="#">UNLAM</a>
-  </nav>
+  <header th:replace="~{fragments/navbar :: navbar}"></header>
 
   <main role="main" class="container">
 
@@ -42,6 +40,8 @@
     </div>
 
   </main>
+
+  <footer th:replace="~{fragments/footer :: footer}"></footer>
   <!-- /.container -->
 
   <!-- Boostrap core js -->
