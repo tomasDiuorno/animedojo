@@ -8,6 +8,10 @@ import static org.mockito.Mockito.*;
 import com.tallerwebi.dominio.ServicioLogin;
 import com.tallerwebi.dominio.entidades.Usuario;
 import com.tallerwebi.dominio.excepcion.UsuarioExistente;
+import com.tallerwebi.dominio.interfaz.servicio.ServicioRegistro;
+import com.tallerwebi.presentacion.DTO.DatosLogin;
+import com.tallerwebi.presentacion.controladores.ControladorLogin;
+import com.tallerwebi.presentacion.controladores.ControladorRegistro;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpSession;
 import org.junit.jupiter.api.BeforeEach;
@@ -22,6 +26,8 @@ public class ControladorLoginTest {
   private HttpServletRequest requestMock;
   private HttpSession sessionMock;
   private ServicioLogin servicioLoginMock;
+  private ServicioRegistro servicioRegistroMock;
+  private ControladorRegistro controladorRegistro;
 
   @BeforeEach
   public void init() {
@@ -31,7 +37,9 @@ public class ControladorLoginTest {
     requestMock = mock(HttpServletRequest.class);
     sessionMock = mock(HttpSession.class);
     servicioLoginMock = mock(ServicioLogin.class);
+    servicioRegistroMock = mock(ServicioRegistro.class);
     controladorLogin = new ControladorLogin(servicioLoginMock);
+    controladorRegistro = new ControladorRegistro(servicioRegistroMock);
   }
 
   @Test
@@ -73,21 +81,21 @@ public class ControladorLoginTest {
   public void registrameSiUsuarioNoExisteDeberiaCrearUsuarioYVolverAlLogin()
     throws UsuarioExistente {
     // ejecucion
-    ModelAndView modelAndView = controladorLogin.registrarme(usuarioMock);
+    ModelAndView modelAndView = controladorRegistro.registrarme(usuarioMock);
 
     // validacion
     assertThat(modelAndView.getViewName(), equalToIgnoringCase("redirect:/login"));
-    verify(servicioLoginMock, times(1)).registrar(usuarioMock);
+    verify(servicioRegistroMock, times(1)).registraUsuario(usuarioMock);
   }
 
   @Test
   public void registrarmeSiUsuarioExisteDeberiaVolverAFormularioYMostrarError()
     throws UsuarioExistente {
     // preparacion
-    doThrow(UsuarioExistente.class).when(servicioLoginMock).registrar(usuarioMock);
+    doThrow(UsuarioExistente.class).when(servicioRegistroMock).registraUsuario(usuarioMock);
 
     // ejecucion
-    ModelAndView modelAndView = controladorLogin.registrarme(usuarioMock);
+    ModelAndView modelAndView = controladorRegistro.registrarme(usuarioMock);
 
     // validacion
     assertThat(modelAndView.getViewName(), equalToIgnoringCase("nuevo-usuario"));
@@ -100,10 +108,10 @@ public class ControladorLoginTest {
   @Test
   public void errorEnRegistrarmeDeberiaVolverAFormularioYMostrarError() throws UsuarioExistente {
     // preparacion
-    doThrow(RuntimeException.class).when(servicioLoginMock).registrar(usuarioMock);
+    doThrow(RuntimeException.class).when(servicioRegistroMock).registraUsuario(usuarioMock);
 
     // ejecucion
-    ModelAndView modelAndView = controladorLogin.registrarme(usuarioMock);
+    ModelAndView modelAndView = controladorRegistro.registrarme(usuarioMock);
 
     // validacion
     assertThat(modelAndView.getViewName(), equalToIgnoringCase("nuevo-usuario"));

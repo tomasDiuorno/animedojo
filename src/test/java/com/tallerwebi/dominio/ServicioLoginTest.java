@@ -7,17 +7,21 @@ import static org.mockito.Mockito.*;
 
 import com.tallerwebi.dominio.entidades.Usuario;
 import com.tallerwebi.dominio.excepcion.UsuarioExistente;
+import com.tallerwebi.dominio.interfaz.repositorio.RepositorioUsuario;
+import com.tallerwebi.dominio.interfaz.servicio.ServicioRegistro;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 public class ServicioLoginTest {
 
   private ServicioLogin servicioLogin;
+  private ServicioRegistro servicioRegistro;
   private RepositorioUsuario repositorioUsuarioMock;
 
   @BeforeEach
   public void init() {
     this.repositorioUsuarioMock = mock(RepositorioUsuario.class);
+    this.servicioRegistro = mock(ServicioRegistro.class);
     this.servicioLogin = new ServicioLoginImpl(this.repositorioUsuarioMock);
   }
 
@@ -47,7 +51,7 @@ public class ServicioLoginTest {
       .thenReturn(null);
 
     // ejecucion
-    this.servicioLogin.registrar(usuario);
+    this.servicioRegistro.registraUsuario(usuario);
 
     // validacion
     verify(this.repositorioUsuarioMock, times(1)).guardar(usuario);
@@ -63,7 +67,7 @@ public class ServicioLoginTest {
       .thenReturn(new Usuario());
 
     // ejecucion y validacion
-    assertThrows(UsuarioExistente.class, () -> this.servicioLogin.registrar(usuario));
+    assertThrows(UsuarioExistente.class, () -> this.servicioRegistro.registraUsuario(usuario));
     verify(this.repositorioUsuarioMock, times(0)).guardar(usuario);
   }
 }

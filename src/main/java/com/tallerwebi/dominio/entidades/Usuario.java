@@ -16,9 +16,11 @@ public class Usuario {
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   private Long id;
 
+  private String nombreCompleto;
+  private String username;
   private String email;
   private String password;
-  private String username;
+  private String confirmPassword;
   private String rol;
   private Boolean activo = false;
 

@@ -1,4 +1,4 @@
-package com.tallerwebi.dominio;
+package com.tallerwebi.dominio.interfaz.repositorio;
 
 import com.tallerwebi.dominio.entidades.Usuario;
 
